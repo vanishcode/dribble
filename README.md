@@ -10,6 +10,20 @@ A two-target iOS + watchOS app that detects basketball dribbles using the Apple 
 - **Wireless sync** — Sessions transfer from watch to phone via `WCSession.transferUserInfo`, deduplicated by UUID
 - **Session history** — SwiftData-backed local storage on iPhone, grouped by calendar day with a 7-day history view
 
+## Screenshots
+
+### Apple Watch
+
+| Start | Detecting | Finished |
+|:-----:|:---------:|:--------:|
+| <img src="screenshots/watch/start.png" width="160" alt="Watch idle state"> | <img src="screenshots/watch/doing.png" width="160" alt="Watch detecting dribbles"> | <img src="screenshots/watch/finish.png" width="160" alt="Watch finished session"> |
+
+### iPhone
+
+| Empty history | Session list |
+|:-------------:|:------------:|
+| <img src="screenshots/iphone/empty.png" width="240" alt="iPhone empty history"> | <img src="screenshots/iphone/list.png" width="240" alt="iPhone session list"> |
+
 ## Architecture
 
 ```
