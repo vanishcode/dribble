@@ -60,21 +60,27 @@ struct ContentView: View {
     }
 
     private var finishedView: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 4) {
             if let result {
-                Text("本次拍球").font(.headline)
+                Text("本次拍球")
+                    .font(.subheadline.weight(.semibold))
                 Text("\(result.count) 次")
-                    .font(.system(size: 34, weight: .bold, design: .rounded))
+                    .font(.system(size: 30, weight: .bold, design: .rounded))
                     .foregroundStyle(.orange)
                 Text("用时 \(formatDuration(result.duration))")
-                    .font(.footnote).foregroundStyle(.secondary)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 if connectivity.lastSyncSucceeded == true {
                     Label("已同步到 iPhone", systemImage: "checkmark.circle.fill")
-                        .font(.footnote).foregroundStyle(.green)
+                        .font(.caption2)
+                        .foregroundStyle(.green)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
                 }
             }
             Button("再来一次") { phase = .idle }
                 .buttonStyle(.borderedProminent).tint(.orange)
+                .padding(.top, 2)
         }
     }
 
