@@ -87,11 +87,14 @@ struct ContentView: View {
     }
 
     private func finishSession() {
-        result = detector.stop()
+        let r = detector.stop()
         extendedSession.invalidate()
-        if let r = result, r.count > 0 {
-            connectivity.sendSession(count: r.count, duration: r.duration)
+        guard r.count > 0 else {
+            phase = .idle
+            return
         }
+        result = r
+        connectivity.sendSession(count: r.count, duration: r.duration)
         phase = .finished
     }
 
